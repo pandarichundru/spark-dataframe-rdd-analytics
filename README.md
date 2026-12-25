@@ -1,57 +1,91 @@
-# Big Data Log Analysis Using Apache Spark
+<div align="center">
 
-This project demonstrates unstructured web server log data processing using Apache Spark's DataFrame and RDD APIs. It was developed as part of the Big Data Analytics coursework.
+<img src="art/banner.svg" alt="765,138 requests walked into a web server. Spark asked them where they were going." width="100%">
 
-## 📌 Project Overview
+### A server never forgets. *It just mumbles.*
 
-The notebook performs end-to-end analysis on raw server logs, extracting key fields and conducting both statistical and exploratory analyses. It visualizes the results using PySpark and Matplotlib.
+Every visit leaves one line of text. This notebook turns those lines into answers,<br>
+first with DataFrames and SQL, then with plain RDDs.
 
-## 🧰 Technologies Used
+## [Open the notebook](spark-dataframe-rdd-analytics.ipynb)
 
-- Apache Spark (DataFrame & RDD APIs)
-- PySpark SQL
-- Python (pandas, matplotlib)
-- Jupyter Notebook
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-PySpark-e0a63a)
+![Notebook](https://img.shields.io/badge/Jupyter-notebook-14110d)
+![Coursework](https://img.shields.io/badge/MSc-coursework-c9bda5)
 
+</div>
 
-## 🚀 How to Run
+<br>
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/pandarichundru/spark-dataframe-rdd-analytics.git
-   cd spark-dataframe-rdd-analytics
-   ```
+<img src="art/line-1.svg" alt="What the log said: real output from the notebook" width="100%">
 
-2. **Install dependencies**
-   PySpark needs a Java runtime:
-   ```bash
-   pip install -r requirements.txt
-   ```
+| Question | Answer |
+|---|---|
+| How many requests did the SQL part read? | **765,138** |
+| What is a typical reply? | About **50 KB**, half are smaller and half larger |
+| Which version of HTTP won? | Nobody. Three versions, almost exactly a third each |
+| How often did the server fail? * | **7.15%** of requests ended in status 500 |
+| How many 2022 lines carried an unusual behaviour warning? * | **177,981** |
+| Where did everyone go? * | Everywhere. Ten sections, about **300,000** hits each |
 
-3. **Run the notebook**
-   Open `spark-dataframe-rdd-analytics.ipynb` and run the cells in order.
+<sub>Every number is read from the saved output in the notebook. Rows marked * come from the RDD part, whose saved counts add up to about 3 million requests, so it seems to have run on a larger log.</sub>
 
-The notebook was written for Google Colab and reads `web.log` from Google Drive. The log is not in this repository. To run it elsewhere, skip the `drive.mount` cell and point `data_path` at your own log file. The last two cells convert the original coursework file to HTML and can be skipped.
+<br>
 
-## 🔍 Key Features
+<img src="art/line-2.svg" alt="How it was asked: DataFrames, SQL and RDDs" width="100%">
 
-- Converts raw log text to structured DataFrame using regex.
-- Uses SQL queries for aggregation and filtering.
-- Visualizes insights (top hosts, traffic stats, status code distribution).
-- RDD transformations for low-level log byte analysis.
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#e0a63a", "primaryTextColor": "#14110d", "primaryBorderColor": "#8a6420", "lineColor": "#c08a2a"}}}%%
+flowchart LR
+    L([web.log]) -->|one regular expression| D([DataFrame])
+    D --> S([Spark SQL]) --> C([Charts])
+    D --> R([RDD]) -->|map, filter, reduceByKey| C
+```
 
-## 📊 Sample Analyses
+One line goes in like this:
 
-- Top 3 hosts with highest average response size.
-- Distribution of bytes in replies over time.
-- Most frequently accessed URLs with status 200.
-- HTTP version-wise total byte usage using RDDs.
+```text
+94.79.228.218 - - [05/May/2023:13:37:41] "PUT /machine-learning/frontend-frameworks-comparison/ HTTP/2.0" 201 12453 Potential issue detected.
+```
 
-## 📘 Author
+and comes out as host, timestamp, method, URL, version, status, bytes and message.
 
-**Pandari Naga Veera Sainath Chundru**  
+<details>
+<summary><b>What to look for in the notebook</b></summary>
+<br>
 
+| Part | You will see |
+|---|---|
+| Task 1, DataFrames and SQL | A window function ranking hosts by reply size, quartiles, subqueries |
+| Task 2, RDDs | The same kind of question answered with `map`, `filter` and `reduceByKey` |
+| The last part | Legal, social, ethical and professional notes on log data |
 
-## 📜 License
+</details>
 
-This project is for academic purposes only. Contact the author for reuse permissions.
+<br>
+
+<img src="art/line-3.svg" alt="Ask it yourself: bring your own web.log" width="100%">
+
+PySpark needs a Java runtime.
+
+```sh
+git clone https://github.com/pandarichundru/spark-dataframe-rdd-analytics.git
+cd spark-dataframe-rdd-analytics
+pip install -r requirements.txt
+jupyter notebook spark-dataframe-rdd-analytics.ipynb
+```
+
+> [!NOTE]
+> The notebook was written for Google Colab and reads `web.log` from Google Drive. The log is not in this repository. To run it elsewhere, skip the `drive.mount` cell and point `data_path` at your own file. The last two cells convert the original coursework file and can be skipped.
+
+## Small print
+
+By Pandari Naga Veera Sainath Chundru, for the Big Data Analytics module. For academic purposes only. Please ask before reusing it.
+
+<div align="center"><br>
+
+*200 OK. Thanks for visiting.*
+
+**[Back to my station](https://github.com/pandarichundru)**
+
+</div>
