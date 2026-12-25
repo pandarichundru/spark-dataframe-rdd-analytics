@@ -18,18 +18,20 @@ The notebook performs end-to-end analysis on raw server logs, extracting key fie
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/big-data-log-analysis-spark.git
-   cd big-data-log-analysis-spark
+   git clone https://github.com/pandarichundru/spark-dataframe-rdd-analytics.git
+   cd spark-dataframe-rdd-analytics
    ```
 
 2. **Install dependencies**
-   Make sure Spark and PySpark are installed:
+   PySpark needs a Java runtime:
    ```bash
-   pip install pyspark pandas matplotlib
+   pip install -r requirements.txt
    ```
 
 3. **Run the notebook**
-   Open `76_CN7031.ipynb` in Jupyter and run the cells step-by-step.
+   Open `spark-dataframe-rdd-analytics.ipynb` and run the cells in order.
+
+The notebook was written for Google Colab and reads `web.log` from Google Drive. The log is not in this repository. To run it elsewhere, skip the `drive.mount` cell and point `data_path` at your own log file. The last two cells convert the original coursework file to HTML and can be skipped.
 
 ## 🔍 Key Features
 
